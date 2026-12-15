@@ -2,6 +2,16 @@ baseURL = 'https://www.maltedahlberg.com'
 locale = 'en-us'
 title = 'Malte Dahlberg Website'
 
+[security.exec]
+allow = [
+  '^(dart-)?sass$',
+  '^go$',
+  '^git$',
+  '^node$',
+  '^postcss$',
+  '^tailwindcss$'
+]
+
 [build]
   [build.buildStats]
     enable = true

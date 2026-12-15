@@ -16,7 +16,7 @@ Hugo / Go Date Cheat Sheet (again, from an LLM so don't trust this blindly):
 {{ $future := slice }} 
 {{ $past := slice }}
 
-{{ range .Site.Data.events.events }}
+{{ range .hugo.Data.events.events }}
 {{ $eventDate := time .eventdate }}
 {{ if ge $eventDate $now }}
 	{{ $future = $future | append (dict "title" .title "eventdate" $eventDate "summary" .summary) }}
@@ -67,7 +67,7 @@ Hugo / Go Date Cheat Sheet (again, from an LLM so don't trust this blindly):
 <h2 id="teaching" class="">Teaching</h2>
 <br />
 <ul>
-    {{ range .Site.Data.events.teaching }}
+    {{ range .hugo.Data.events.teaching }}
     <li>
         <span class="italic font-alternate"
             >{{ .eventdate | time.Format "2006" }}</span
@@ -85,7 +85,7 @@ Hugo / Go Date Cheat Sheet (again, from an LLM so don't trust this blindly):
 <h2 id="misc_software" class="">Software, etc.</h2>
 <br />
 <ul>
-    {{ range .Site.Data.events.misc }}
+    {{ range .hugo.Data.events.misc }}
     <li>
         <span class="italic font-alternate">~ | </span> {{ .summary |
         markdownify }}
