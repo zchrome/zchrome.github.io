@@ -25,9 +25,12 @@ Hugo / Go Date Cheat Sheet (again, from an LLM so don't trust this blindly):
 	{{ end }}
 {{ end }}
 
+{{/* This should hide the "Future" element if there are no future events: */}}
+
+{{ with $future }}  
 <h2 id="works" class="">Future</h2>
 <br />
-<ul>
+<ul class="flex flex-col gap-1">
     {{ range sort $future "eventdate" "asc" }}
     <li>
         <span class="italic font-alternate"
@@ -43,12 +46,12 @@ Hugo / Go Date Cheat Sheet (again, from an LLM so don't trust this blindly):
     </li>
     {{ end }}
 </ul>
-
 <br />
+{{ end }}
 
 <h2 id="past" class="">Past</h2>
 <br />
-<ul>
+<ul class="flex flex-col gap-1">
     {{ range sort $past "eventdate" "desc" }}
     <li>
         <span class="italic font-alternate"
@@ -66,7 +69,7 @@ Hugo / Go Date Cheat Sheet (again, from an LLM so don't trust this blindly):
 
 <h2 id="teaching" class="">Teaching</h2>
 <br />
-<ul>
+<ul class="flex flex-col gap-1">
     {{ range hugo.Data.events.teaching }}
     <li>
         <span class="italic font-alternate"
@@ -84,7 +87,7 @@ Hugo / Go Date Cheat Sheet (again, from an LLM so don't trust this blindly):
 
 <h2 id="misc_software" class="">Software, etc.</h2>
 <br />
-<ul>
+<ul class="flex flex-col gap-1">
     {{ range hugo.Data.events.misc }}
     <li>
         <span class="italic font-alternate">~ | </span> {{ .summary |
